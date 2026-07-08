@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogeshwaran S — ECE Engineer & Developer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #0A0E14;
+    --bg-alt: #10151D;
+    --card: #131926;
+    --line: #212A38;
+    --text: #E7ECF3;
+    --muted: #8B96A8;
+    --accent: #3DA9FC;
+    --accent-soft: rgba(61,169,252,0.12);
+    --accent2: #F2A93B;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(61,169,252,0.10), transparent 45%),
+      radial-gradient(circle at 85% 25%, rgba(242,169,59,0.07), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(61,169,252,0.06), transparent 50%),
+      linear-gradient(180deg, #0B0F17 0%, #0A0E14 40%, #0D1119 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+  }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--accent); color:#04101c; }
+  .heading{ font-family:'Outfit', sans-serif; }
+
+  .wrap{ max-width:980px; margin:0 auto; padding:0 32px; }
+
+  /* nav */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header.nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .brand{ font-family:'Outfit', sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.3px; }
+  .brand span{ color:var(--accent); }
+  nav.links{ display:flex; gap:30px; font-size:14px; color:var(--muted); }
+  nav.links a:hover{ color:var(--accent); }
+  @media (max-width:700px){ nav.links{ display:none; } }
+
+  /* hero */
+  .hero{ padding:90px 0 60px; }
+  .eyebrow{
+    font-size:13px; color:var(--accent); font-weight:600;
+    letter-spacing:0.5px; margin-bottom:16px;
+  }
+  h1{
+    font-family:'Outfit', sans-serif; font-weight:700;
+    font-size:clamp(34px,5.5vw,54px); line-height:1.1;
+    letter-spacing:-0.5px;
+  }
+  .hero p.lead{ margin-top:20px; color:var(--muted); max-width:600px; font-size:16px; }
+
+  .typing-line{
+    margin-top:14px;
+    font-size:18px;
+    font-weight:600;
+    color:var(--accent);
+    font-family:'Outfit', sans-serif;
+    min-height:26px;
+  }
+  .typing-cursor{
+    display:inline-block;
+    width:2px;
+    height:1em;
+    background:var(--accent);
+    margin-left:3px;
+    vertical-align:-0.15em;
+    animation: cursorBlink 0.9s steps(1) infinite;
+  }
+  @keyframes cursorBlink{
+    0%, 49%{ opacity:1; }
+    50%, 100%{ opacity:0; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .typing-cursor{ animation:none; }
+  }
+
+  .stat-row{
+    margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  @media (max-width:700px){ .stat-row{ grid-template-columns:1fr 1fr; } }
+  .stat-card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:20px 16px; text-align:center;
+  }
+  .stat-num{
+    font-family:'Outfit', sans-serif; font-weight:700; font-size:28px; color:var(--accent);
+    letter-spacing:-0.5px;
+  }
+  .stat-label{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+
+  .hero-meta{
+    margin-top:28px; display:flex; flex-wrap:wrap; gap:18px 26px;
+    font-size:13.5px; color:var(--muted);
+  }
+  .hero-meta span::before{ content:"• "; color:var(--accent); }
+
+  .hero-cta{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-size:14px; font-weight:600; padding:12px 22px; border-radius:6px;
+    border:1px solid var(--accent); background:var(--accent); color:#04101c;
+    transition:all .18s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{ background:transparent; color:var(--accent); }
+  .btn.ghost{ background:transparent; color:var(--text); border-color:var(--line); }
+  .btn.ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* sections */
+  section{ padding:64px 0; border-top:1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:36px; }
+  .sec-num{ font-size:13px; color:var(--accent); font-weight:700; }
+  .sec-title{ font-family:'Outfit', sans-serif; font-weight:700; font-size:clamp(20px,3vw,26px); letter-spacing:-0.3px; }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:50px; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p{ color:var(--muted); margin-bottom:15px; font-size:15px; }
+  .about-grid p b{ color:var(--text); }
+
+  .info-card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px 24px; }
+  .info-row{ display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row .k{ color:var(--muted); }
+  .info-row .v{ font-weight:600; text-align:right; }
+
+  /* skills */
+  .skill-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:760px){ .skill-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .skill-grid{ grid-template-columns:1fr; } }
+  .skill-card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .skill-card .label{ font-size:12px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-size:12.5px; padding:6px 12px; background:var(--accent-soft); color:var(--accent); border-radius:20px; font-weight:600; }
+
+  /* projects */
+  .project-card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:30px; position:relative; overflow:hidden;
+  }
+  .project-card::before{
+    content:""; position:absolute; top:0; left:0; width:100%; height:3px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .project-tag{ font-size:11.5px; color:var(--accent); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .project-title{ font-family:'Outfit', sans-serif; font-weight:700; font-size:20px; margin-top:6px; }
+  .project-card p.desc{ color:var(--muted); font-size:14.5px; margin-top:14px; }
+  .project-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .project-links{ margin-top:20px; display:flex; gap:20px; flex-wrap:wrap; }
+  .project-links a{ font-size:13.5px; font-weight:600; color:var(--accent); border-bottom:1px solid var(--accent); padding-bottom:2px; }
+
+  /* education timeline */
+  .timeline{ position:relative; padding-left:28px; }
+  .timeline::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--line); }
+  .tl-item{ position:relative; padding-bottom:30px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{ content:""; position:absolute; left:-28px; top:4px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); }
+  .tl-year{ font-size:12.5px; color:var(--accent); font-weight:700; }
+  .tl-title{ font-size:16px; font-weight:600; margin-top:4px; }
+  .tl-meta{ font-size:13.5px; color:var(--muted); margin-top:2px; }
+  .tl-score{ display:inline-block; margin-top:8px; font-size:12px; font-weight:700; color:var(--accent2); background:rgba(242,169,59,0.12); padding:4px 10px; border-radius:4px; }
+
+  /* achievements */
+  .ach-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:640px){ .ach-grid{ grid-template-columns:1fr; } }
+  .ach-card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; display:flex; gap:14px; align-items:flex-start; }
+  .ach-icon{ font-size:22px; }
+  .ach-title{ font-weight:600; font-size:15px; }
+  .ach-desc{ font-size:13.5px; color:var(--muted); margin-top:4px; }
+
+  /* contact */
+  .contact-panel{
+    background:linear-gradient(135deg, var(--accent-soft), rgba(242,169,59,0.08));
+    border:1px solid var(--line); border-radius:14px; padding:44px; text-align:center;
+  }
+  .contact-panel h2{ font-family:'Outfit', sans-serif; font-weight:700; font-size:clamp(24px,4vw,32px); margin-bottom:14px; }
+  .contact-panel p{ color:var(--muted); max-width:520px; margin:0 auto 28px; }
+  .contact-grid{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+
+  footer{ text-align:center; padding:32px 0; color:var(--muted); font-size:12.5px; }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; } }
+
+  /* cursor glow */
+  #cursor-glow{
+    position:fixed; top:0; left:0;
+    width:420px; height:420px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:1;
+    background:radial-gradient(circle, rgba(61,169,252,0.14), transparent 70%);
+    transform:translate(-50%,-50%);
+    will-change:transform;
+  }
+  #cursor-dot{
+    position:fixed; top:0; left:0;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    pointer-events:none;
+    z-index:2;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 12px var(--accent);
+    transition:width .2s, height .2s, background .2s;
+  }
+  #cursor-dot.hovering{
+    width:44px; height:44px;
+    background:transparent;
+    border:1.5px solid var(--accent);
+    box-shadow:0 0 18px rgba(61,169,252,0.5);
+  }
+  @media (hover:none), (pointer:coarse){
+    #cursor-glow, #cursor-dot{ display:none; }
+  }
+
+  /* click ripple burst */
+  .click-ripple{
+    position:fixed;
+    width:14px; height:14px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    pointer-events:none;
+    z-index:3;
+    transform:translate(-50%,-50%);
+    animation: rippleBurst 0.65s ease-out forwards;
+  }
+  @keyframes rippleBurst{
+    0%{ width:14px; height:14px; opacity:0.9; border-width:2px; }
+    100%{ width:90px; height:90px; opacity:0; border-width:1px; }
+  }
+  .click-particle{
+    position:fixed;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--accent);
+    pointer-events:none;
+    z-index:3;
+    transform:translate(-50%,-50%);
+  }
+
+  /* magnetic buttons + tilt cards */
+  .btn, .stat-card, .skill-card, .project-card, .ach-card, .info-card{
+    will-change:transform;
+  }
+  .btn{ position:relative; }
+
+</style>
+</head>
+<body>
+
+<div id="cursor-glow"></div>
+<div id="cursor-dot"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">YS<span>.dev</span></div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">ECE Student — V.S.B College of Engineering</div>
+    <h1>Yogeshwaran S</h1>
+    <p class="typing-line"><span id="typed-role">ECE Engineer</span><span class="typing-cursor"></span></p>
+    <p class="lead">Final-year Electronics & Communication Engineering student building reliable software on top of a strong digital systems foundation — from logic-gate simulation to Java applications and SQL-backed systems.</p>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-num" data-target="8.34" data-decimal="true">0.0</div><div class="stat-label">CGPA</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="1">0</div><div class="stat-label">Training Program</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="1">0</div><div class="stat-label">Live Project</div></div>
+      <div class="stat-card"><div class="stat-num" data-target="1">0</div><div class="stat-label">Hackathon</div></div>
+    </div>
+
+    <div class="hero-meta">
+      <span>Based in Thanjavur, Tamil Nadu</span>
+      <span>Final Year — B.E. ECE, 2027</span>
+      <span>Open to Internships & Full-time Roles</span>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn" href="mailto:yogeshwarans565@gmail.com">Contact Me</a>
+      <a class="btn ghost" href="https://github.com/yogeshwarans565-max" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/yogeshwaran-s-624783300" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://leetcode.com/u/TdmQjatlL6" target="_blank" rel="noopener">LeetCode</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01 — Who I Am</span></div>
+    <h2 class="sec-title" style="margin-bottom:28px;">About Me</h2>
+    <div class="about-grid reveal">
+      <div>
+        <p>I am a final-year <b>Electronics and Communication Engineering</b> student at V.S.B. College of Engineering Technical Campus, maintaining a CGPA of <b>8.34</b>. I specialize in digital signal processing, digital electronics, and applied programming with <b>Java</b> and <b>SQL</b>.</p>
+        <p>I built a complete <b>Digital Logic Simulator</b> in Java that runs live in the browser — modelling gate-level logic, a 4-bit adder, and a D flip-flop with real-time signal tracing and automatic truth-table generation.</p>
+        <p>I was a participant at <b>Smart India Hackathon</b> and completed hands-on telecom training at <b>BSNL</b>. I am actively seeking entry-level opportunities in software and electronics.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-row"><span class="k">Full Name</span><span class="v">Yogeshwaran S</span></div>
+        <div class="info-row"><span class="k">Location</span><span class="v">Thanjavur, Tamil Nadu</span></div>
+        <div class="info-row"><span class="k">Phone</span><span class="v">+91 93604 42947</span></div>
+        <div class="info-row"><span class="k">Email</span><span class="v">yogeshwarans565@gmail.com</span></div>
+        <div class="info-row"><span class="k">Languages</span><span class="v">Tamil, English</span></div>
+        <div class="info-row"><span class="k">Nationality</span><span class="v">Indian</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02 — What I Know</span></div>
+    <h2 class="sec-title" style="margin-bottom:28px;">Technical Skills</h2>
+    <div class="skill-grid reveal">
+      <div class="skill-card">
+        <div class="label">Programming Languages</div>
+        <div class="chips"><span class="chip">Java</span><span class="chip">C (Basics)</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Database</div>
+        <div class="chips"><span class="chip">SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Core Areas</div>
+        <div class="chips"><span class="chip">Digital Signal Processing</span><span class="chip">Digital Electronics</span><span class="chip">Communication Systems</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Tools & Technologies</div>
+        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">MS Office</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Core Subjects</div>
+        <div class="chips"><span class="chip">Signals & Systems</span><span class="chip">Microprocessors & Microcontrollers</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Professional Skills</div>
+        <div class="chips"><span class="chip">Communication</span><span class="chip">Teamwork</span><span class="chip">Time Management</span><span class="chip">Adaptability</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03 — What I Built</span></div>
+    <h2 class="sec-title" style="margin-bottom:28px;">Projects</h2>
+    <div class="project-card reveal">
+      <div class="project-tag">Project 01</div>
+      <div class="project-title">Digital Logic Simulator</div>
+      <p class="desc">An event-driven digital logic simulator built in Java that runs live in the browser — simulating AND, OR, NOT, NAND, NOR, XOR, and XNOR gates, a 4-bit Adder, and a D Flip-Flop, with automatic truth-table generation and real-time signal tracing to visualize logic behaviour as it happens.</p>
+      <div class="project-chips">
+        <span class="chip">Java</span><span class="chip">Event-driven</span><span class="chip">GitHub Pages</span>
+      </div>
+      <div class="project-links">
+        <a href="https://yogeshwarans565-max.github.io/digital-logic-simulator" target="_blank" rel="noopener">Live Demo →</a>
+        <a href="https://github.com/yogeshwarans565-max" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04 — Academic Background</span></div>
+    <h2 class="sec-title" style="margin-bottom:28px;">Education</h2>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-year">2023 — 2027</div>
+        <div class="tl-title">B.E. — Electronics & Communication Engineering</div>
+        <div class="tl-meta">V.S.B. College of Engineering Technical Campus, Coimbatore</div>
+        <div class="tl-score">⚡ CGPA: 8.34</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2022 — 2023</div>
+        <div class="tl-title">HSC — Higher Secondary Certificate</div>
+        <div class="tl-meta">Anna Government Model Hr. Sec. School</div>
+        <div class="tl-score">59%</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020 — 2021</div>
+        <div class="tl-title">SSLC — Secondary School Leaving Certificate</div>
+        <div class="tl-meta">Anna Government Model Hr. Sec. School</div>
+        <div class="tl-score">Pass (COVID batch)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1 Week</div>
+        <div class="tl-title">Basic Training — BSNL</div>
+        <div class="tl-meta">Hands-on training on telecom equipment & networking fundamentals; certificate awarded.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05 — Recognition</span></div>
+    <h2 class="sec-title" style="margin-bottom:28px;">Achievements</h2>
+    <div class="ach-grid reveal">
+      <div class="ach-card">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-title">Smart India Hackathon (SIH)</div>
+          <div class="ach-desc">Participated as part of a national-level hackathon focused on real-world problem solving.</div>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">📡</div>
+        <div>
+          <div class="ach-title">Telecom Training — BSNL</div>
+          <div class="ach-desc">Completed a 1-week hands-on training on telecom equipment and networking basics.</div>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">💻</div>
+        <div>
+          <div class="ach-title">Independent Builder</div>
+          <div class="ach-desc">Designed, built, and hosted the Digital Logic Simulator independently on GitHub Pages.</div>
+        </div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🎓</div>
+        <div>
+          <div class="ach-title">B.E. ECE — 8.34 CGPA</div>
+          <div class="ach-desc">Maintaining a strong academic record through final year.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <h2>Let's Connect</h2>
+      <p>I am actively looking for entry-level opportunities in Software and Electronics roles. Feel free to reach out — I respond within 24 hours.</p>
+      <div class="contact-grid">
+        <a class="btn" href="mailto:yogeshwarans565@gmail.com">✉️ Email</a>
+        <a class="btn ghost" href="tel:+919360442947">📞 Phone</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/yogeshwaran-s-624783300" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/yogeshwarans565-max" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="btn ghost" href="https://leetcode.com/u/TdmQjatlL6" target="_blank" rel="noopener">🧩 LeetCode</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Yogeshwaran S — ECE Engineer & Developer · Built with HTML · CSS · JS</footer>
+
+<script>
+  // animated counters
+  function animateCounters(){
+    document.querySelectorAll('.stat-num').forEach(el=>{
+      const target = parseFloat(el.dataset.target);
+      const isDecimal = el.dataset.decimal === 'true';
+      let cur = 0;
+      const steps = 40;
+      const inc = target/steps;
+      const timer = setInterval(()=>{
+        cur += inc;
+        if(cur >= target){ cur = target; clearInterval(timer); }
+        el.textContent = isDecimal ? cur.toFixed(1) : Math.round(cur);
+      }, 30);
+    });
+  }
+
+  const statObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateCounters(); statObserver.disconnect(); }
+    });
+  }, { threshold: 0.5 });
+  const statRow = document.querySelector('.stat-row');
+  if(statRow) statObserver.observe(statRow);
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // ---- cursor glow + dot, with smooth trailing ----
+  const glow = document.getElementById('cursor-glow');
+  const dot = document.getElementById('cursor-dot');
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  if(!isTouch && glow && dot){
+    let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+    let glowX = mouseX, glowY = mouseY;
+
+    window.addEventListener('mousemove', (e)=>{
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+    });
+
+    function raf(){
+      glowX += (mouseX - glowX) * 0.12;
+      glowY += (mouseY - glowY) * 0.12;
+      glow.style.left = glowX + 'px';
+      glow.style.top = glowY + 'px';
+      requestAnimationFrame(raf);
+    }
+    raf();
+
+    // hover state on interactive elements
+    document.querySelectorAll('a, button, .btn, .chip, .project-card, .skill-card, .ach-card').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> dot.classList.add('hovering'));
+      el.addEventListener('mouseleave', ()=> dot.classList.remove('hovering'));
+    });
+
+    // magnetic pull on buttons
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove', (e)=>{
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top - r.height/2;
+        btn.style.transform = `translate(${x*0.18}px, ${y*0.35}px)`;
+      });
+      btn.addEventListener('mouseleave', ()=>{
+        btn.style.transform = 'translate(0,0)';
+      });
+    });
+
+    // subtle 3D tilt on cards
+    document.querySelectorAll('.stat-card, .skill-card, .project-card, .ach-card, .info-card').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left)/r.width - 0.5;
+        const py = (e.clientY - r.top)/r.height - 0.5;
+        card.style.transform = `perspective(600px) rotateX(${py*-6}deg) rotateY(${px*6}deg) translateY(-2px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateY(0)';
+      });
+      card.style.transition = 'transform .25s ease';
+    });
+  }
+
+  // ---- typewriter effect for role line ----
+  const roles = [
+    'ECE Engineer',
+    'Java Developer',
+    'Digital Systems Enthusiast',
+    'Aspiring Software Engineer'
+  ];
+  const typedEl = document.getElementById('typed-role');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if(typedEl && !reduceMotion){
+    let roleIndex = 0, charIndex = roles[0].length, deleting = false;
+
+    function typeTick(){
+      const current = roles[roleIndex];
+      if(!deleting){
+        charIndex++;
+        if(charIndex > current.length){
+          deleting = true;
+          setTimeout(typeTick, 1400);
+          return;
+        }
+      } else {
+        charIndex--;
+        if(charIndex < 0){
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          charIndex = 0;
+        }
+      }
+      typedEl.textContent = current.slice(0, charIndex);
+      setTimeout(typeTick, deleting ? 40 : 85);
+    }
+
+    typedEl.textContent = '';
+    charIndex = 0;
+    setTimeout(typeTick, 600);
+  }
+
+  document.addEventListener('click', (e)=>{
+    // ring
+    const ring = document.createElement('div');
+    ring.className = 'click-ripple';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+    document.body.appendChild(ring);
+    ring.addEventListener('animationend', ()=> ring.remove());
+
+    // particle burst
+    const count = 6;
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className = 'click-particle';
+      p.style.left = e.clientX + 'px';
+      p.style.top = e.clientY + 'px';
+      document.body.appendChild(p);
+
+      const angle = (Math.PI*2/count)*i + Math.random()*0.3;
+      const dist = 30 + Math.random()*24;
+      const dx = Math.cos(angle)*dist;
+      const dy = Math.sin(angle)*dist;
+
+      p.animate([
+        { transform:'translate(-50%,-50%) translate(0,0)', opacity:1 },
+        { transform:`translate(-50%,-50%) translate(${dx}px, ${dy}px)`, opacity:0 }
+      ], { duration:550, easing:'ease-out' }).onfinish = ()=> p.remove();
+    }
+  });
+</script>
+
+</body>
+</html>
